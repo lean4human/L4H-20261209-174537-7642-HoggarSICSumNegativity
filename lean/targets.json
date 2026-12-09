@@ -24,6 +24,30 @@
           "value": "该猜想给出八维 Hoggar SIC 的 $Q^-$ 表象中负准概率绝对值之和的最优上界，为研究准概率表象的负性提供一个精确的八维例子。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank-deficient states are allowed. A zero coordinate contributes zero. The weak inequality allows a state attaining the claimed value. Both the zero and maximal orbit indices are included.",
+        "correspondence": {
+          "conclusion": "Some such state has real sum negativity exactly 7/8, and every such state has sum negativity at most 7/8.",
+          "correspondence": "The index j = 8a + z identifies Fin 64 with the orbit labels. The frozen coordinate, negative-part and state-image definitions give the input to IsGreatest, whose two components assert attainment and the global upper bound.",
+          "definitions": "Section 1 gives F_j = Q_j/d. Equations (8)–(11) give the negative part, L1 sum and state maximum. Equation (13) gives the Q-minus branch, and Section 4 identifies the Hoggar tensor-product covariance.",
+          "hypotheses": "The dimension and Hoggar Q-minus representation are fixed. A state is a complex 8 by 8 positive semidefinite matrix of ordinary trace one, including mixed states.",
+          "reviewer": "site-review-_amr47-jOne8ANXtXl2mW6I-hIjrYxkpOORVrzR9BrA",
+          "scope": "The reviewed question concerns the fixed Hoggar Q-minus representation. The paper discusses local maximality among representations as a conditional consequence on pages 17–18 and discusses wider SIC questions separately in Section 7.",
+          "source_statement": "The conjectural global maximum in arXiv:1703.08272v2 Section 6, page 17, concerns sum negativity 7/8 for the Q-minus representation built from the Hoggar SIC."
+        },
+        "dependencies": "The mathematical definitions use the paper’s trace, normalization, negative-part, SIC branch and state maximum conventions, with the fiducial supplied by the registered coordinate realization. The target imports Mathlib.",
+        "domains": "Matrix entries lie in the complex field, traces equal the complex scalar one where required, and coordinates, negativity and the maximized value are real. The orbit labels are triples over the two-element field.",
+        "evidence": {
+          "audit_sha256": "65510f57620d9ecfe6c50e478abc2ec64990a76784f2923d529d96ced14db4fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10f188738fceece0ac8b5ede2492d14f186708414c0a3e2624c73e6b2f3ba66c"
+        },
+        "nonvacuity": "The maximally mixed state I_8/8 is admissible. The stronger requirement of a witness at 7/8 is part of the proposition, and the fixed result includes this witness.",
+        "preparer": "site-publication-5b748fe045d9f88948f2bd200deacf66fe4031d6",
+        "reviewer": "site-review-_amr47-jOne8ANXtXl2mW6I-hIjrYxkpOORVrzR9BrA",
+        "source_sha256": "b3b2868e70251e7dd52cb657187e400926609fc47301e0f169e341b4d5894aba",
+        "target_digest": "2b1e1f75c3c0fbc7bf26cb41d46771eed99e2854b3a4b48158ceeeeb2b58adc2"
+      },
       "source": {
         "authors": [
           "John B. DeBrota",
@@ -35,7 +59,7 @@
         "revision": "5b748fe045d9f88948f2bd200deacf66fe4031d6",
         "sha256": "b3b2868e70251e7dd52cb657187e400926609fc47301e0f169e341b4d5894aba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b1e1f75c3c0fbc7bf26cb41d46771eed99e2854b3a4b48158ceeeeb2b58adc2"
     }
   }
