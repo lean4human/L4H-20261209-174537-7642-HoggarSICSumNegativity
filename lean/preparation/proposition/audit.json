@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero labels give the identity action and recover the fiducial. The largest binary label is 7, so j = 63 is within the index type.",
+      "clause": "hoggar-orbit",
+      "conclusion": "Applying Z^z first and X^a second gives the sign at b xor a. This produces the frozen coordinate formula for every orbit label and coordinate.",
+      "definitions": "orbitG multiplies the parity sign from bitSign by the fiducial entry at b xor a, which is -1 + 2i precisely when b = a. GaussianInt.toComplex preserves these values.",
+      "dependencies": "The orbit uses Mathlib natural-number XOR, three extracted parity bits and the Gaussian-integer embedding. The expression for the fiducial is frozen by the archived upstream realization.",
+      "hypotheses": "Section 6 fixes the Hoggar SIC in dimension eight. Section 4, equations (22)–(23) and the following paragraph, give the tensor product of three dimension-two Weyl–Heisenberg actions.",
+      "nonvacuity": "The fixed fiducial has squared norm 5 + 7 = 12, preserved by each signed permutation. All 64 labels therefore give nonzero vectors.",
+      "quantifiers": "Each of a, z and b ranges over the eight binary strings. The index j = 8a + z runs once over the 64 ordered pairs, and b is the coordinate index.",
+      "scope_and_credit": "DeBrota and Fuchs identify the Hoggar SIC and its covariance. The explicit coordinate representative is supplied by the registered TrureTuring realization at lines 153–158 and 352.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every orbit vector has the same nonzero norm, so the projector normalization applies at every label, including the fiducial label.",
+      "clause": "projectors-and-q-minus",
+      "conclusion": "The minus branch uses positive sqrt(d+1) on the projector and (1-sqrt(d+1))/d on the identity. At d = 8 these are 3 and -1/4.",
+      "definitions": "The outer product of the vector with its conjugate is divided by 12. The matrix numeral one supplies the identity in the affine Q-minus operator.",
+      "dependencies": "The projector uses Mathlib vecMulVec and star, and the Q-minus construction uses scalar multiplication of matrices and the ordinary identity.",
+      "hypotheses": "The orbit vectors lie in complex dimension eight and have squared norm 12. The branch specified in Section 6 is the minus branch of equation (13).",
+      "nonvacuity": "Normalized nonzero orbit vectors produce rank-one trace-one projectors. Their trace overlaps are certified by the fixed result at lines 376–391.",
+      "quantifiers": "A projector and one Q-minus operator are defined for each of the 64 orbit vectors indexed by the pair (a,z).",
+      "scope_and_credit": "Section 2 equation (13) defines both SIC branches. The frozen target and proof use the Hoggar Q-minus branch identified by DeBrota and Fuchs on page 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition accommodates negative, zero and positive real coordinates. The normalization divisor is the fixed nonzero dimension eight.",
+      "clause": "state-coordinates",
+      "conclusion": "Equation (10) uses the coordinates with F_j = Q_j/d from Section 1. Trace cyclicity and Hermiticity make the product trace real, so taking its real part preserves that value.",
+      "definitions": "Lean multiplies the density matrix by the corresponding Q-minus matrix, takes the real part of the ordinary trace, and divides the result by eight.",
+      "dependencies": "The coordinate definition depends on the preceding Q-minus matrices and Mathlib matrix multiplication, trace and the real part of a complex number.",
+      "hypotheses": "The density matrix is Hermitian by positive semidefiniteness. The Q-minus matrix is Hermitian as a real affine combination of a projector and the identity.",
+      "nonvacuity": "The maximally mixed state I_8/8 satisfies the domain conditions, so the trace-coordinate definition applies to an actual admissible state.",
+      "quantifiers": "For any admissible density matrix and each of the 64 orbit labels, the frozen target computes one real quasiprobability coordinate.",
+      "scope_and_credit": "The trace formula specializes the conventions on pages 5 and 7 to the fixed Hoggar basis. The real-part operation represents those real coordinates in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 0 the absolute value and p both vanish. The formula handles coordinates of either sign without any partition assumption on the vector.",
+      "clause": "sum-negativity",
+      "conclusion": "The Lean finite sum agrees with N^1 of the state. Positive coordinates contribute zero, and every negative coordinate contributes its absolute value once.",
+      "definitions": "The negative-part expression (abs p - p)/2 is max(0,-p) for real p. Its finite sum is the L1 norm of the negative part in equations (8)–(10).",
+      "dependencies": "Mathlib real absolute value and finite summation supply the operations. The paper defines the state negativity in equations (8)–(10) and maximizes it in (11).",
+      "hypotheses": "Each summand uses the coordinate of the same state in the fixed Hoggar Q-minus representation, with dimension normalization already included in that coordinate.",
+      "nonvacuity": "The formula applies to every admissible state and every coordinate. The source reports a two-value vector whose negative entries contribute 28 copies of 1/32.",
+      "quantifiers": "For every admissible state the sum runs over the full pair set of three-bit strings, represented by the 64 index values of Fin 64.",
+      "scope_and_credit": "The source calls the L1 negative-part norm sum negativity. The target uses the authors’ convention, with the dimension factor applied in the quasiprobabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient states are allowed because semidefiniteness permits zero eigenvalues. The trace-one condition excludes the zero matrix.",
+      "clause": "density-matrix-domain",
+      "conclusion": "The target image set contains exactly the real values of the frozen sum negativity attained on those matrices, as required by the state maximum in equation (11).",
+      "definitions": "Matrix (Fin 8) (Fin 8) ℂ sets the matrix dimension and field. PosSemidef enforces positive semidefiniteness and the ordinary matrix trace is set to one.",
+      "dependencies": "The domain uses Mathlib complex matrices, matrix positive semidefiniteness and trace. Equation (11) ranges over the quantum state space, and page 8 discusses its pure-state reduction.",
+      "hypotheses": "The admissibility conditions are precisely positive semidefiniteness and trace one in the fixed dimension, including both pure states and mixed states.",
+      "nonvacuity": "The identity divided by eight is positive semidefinite with trace one. This gives an element of the state domain independently of the proposed maximizing witness.",
+      "quantifiers": "Every complex 8 by 8 density matrix is eligible, and the existential and universal parts of the maximum refer to this same state domain.",
+      "scope_and_credit": "The pure-state seeds on page 17 describe the numerical search. The source maximum and frozen formulation both cover the full quantum state space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Attainment by a pure state is allowed by positive semidefiniteness. The frozen statement requires existence and leaves the classification of maximizers outside its scope.",
+      "clause": "attainment",
+      "conclusion": "A largest value must occur in the image set. The source reports the value 7/8 and gives an observed coordinate pattern with 28 negative entries equal to -1/32.",
+      "definitions": "Membership unfolds to an existential matrix, the two density-matrix predicates, and equality of its sum negativity with the specified value.",
+      "dependencies": "Attainment depends on the orbit, coordinate and sum definitions, and the membership component of Mathlib IsGreatest. See the fixed theorem around lines 427–474.",
+      "hypotheses": "The witness belongs to the fixed eight-dimensional Hoggar Q-minus representation and satisfies the same positivity and trace requirements as the bound.",
+      "nonvacuity": "The registered result supplies the conjugate-fiducial state with the stated coordinate values and exact sum. This is witnessed by attain and the first constructor branch.",
+      "quantifiers": "The membership part of IsGreatest asks for at least one density matrix whose sum negativity is exactly the real number 7/8.",
+      "scope_and_credit": "The numerical observations on page 17 belong to DeBrota and Fuchs. The exact attainment proof belongs to the contributors of the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted by the weak inequality. Pure, mixed and rank-deficient admissible states all fall within the upper-bound quantifier.",
+      "clause": "global-upper-bound",
+      "conclusion": "The direction is an upper bound on the state maximum. Together with membership of 7/8, this answers the authors’ doubt about a larger global value.",
+      "definitions": "For a real r in the image set an admissible matrix realizes r. The upper-bound condition is r ≤ 7/8, with the same frozen sum negativity on each matrix.",
+      "dependencies": "Equation (11) specifies the state maximum and Section 6 identifies the numerical candidate. The fixed proof applies its bound to an arbitrary member at lines 475–478.",
+      "hypotheses": "The domain is all positive semidefinite trace-one complex matrices in dimension eight. The Hoggar SIC and its Q-minus operators are fixed throughout.",
+      "nonvacuity": "The upper-bound condition acts on a nonempty state image. The separate membership condition provides the witness at the upper bound.",
+      "quantifiers": "The upper-bound component of IsGreatest universally quantifies over the entire image set, hence over the negativity values of every admissible density matrix.",
+      "scope_and_credit": "The source conjecture concerns the fixed Hoggar Q-minus representation. The conclusion cited from TrureTuring is a greatest-value statement for that representation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10f188738fceece0ac8b5ede2492d14f186708414c0a3e2624c73e6b2f3ba66c",
+  "repository": "lean4human/L4H-20261209-174537-7642-HoggarSICSumNegativity",
+  "reviewer_operation": "site-review-_amr47-jOne8ANXtXl2mW6I-hIjrYxkpOORVrzR9BrA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s Section 6 paragraph fixes the Hoggar SIC Q-minus representation in dimension eight and reports 7/8 while leaving its global optimality open. Section 1, equations (8)–(11) and (13), and Section 4 supply the normalizations, the whole state domain and the representation. The frozen manuscript specifies the orbit realization and asks for both a maximum and its attainment. The frozen Lean image is exactly the state-negativity values for that realization, and IsGreatest asserts both membership of 7/8 and an upper bound on every member. The coordinate pattern reported by the paper illustrates attainment. Its ensuing local-maximality discussion and wider questions have their own coordinates.",
+  "source_digest": "b3b2868e70251e7dd52cb657187e400926609fc47301e0f169e341b4d5894aba",
+  "target_id": "proposition"
+}
