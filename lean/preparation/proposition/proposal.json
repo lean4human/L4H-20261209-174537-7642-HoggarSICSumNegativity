@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the Hoggar symmetric informationally complete (SIC) set in $\\mathbb{C}^8$. Index the coordinates of its fiducial $v=(-1+2i,1,1,1,1,1,1,1)^{\\mathsf{T}}$ by three-bit strings in binary order. Its three-qubit Pauli orbit consists of the vectors\n\n$$\nu_{a,z}(b)=(-1)^{z\\cdot(b\\oplus a)}v(b\\oplus a),\n\\qquad a,z,b\\in\\mathbb{F}_2^3.\n$$\n\nHere $\\oplus$ is bitwise addition modulo two and $\\cdot$ is the dot product modulo two. For a density matrix $\\rho$, form the Hoggar SIC projectors, the $Q^-$ operators and the quasiprobability coordinates as follows.",
+      "id": "hoggar-orbit",
+      "lean_fragment": "def HoggarSicSumNegativityTarget.bitSign (z b : ℕ) : GaussianInt :=\n  if (z % 2 * (b % 2) + z / 2 % 2 * (b / 2 % 2) + z / 4 % 2 * (b / 4 % 2)) % 2 = 0 then 1 else -1\n\ndef HoggarSicSumNegativityTarget.orbitG (j : Fin 64) (b : Fin 8) : GaussianInt :=\n  HoggarSicSumNegativityTarget.bitSign (j.val % 8) (Nat.xor b.val (j.val / 8)) *\n    (if b.val = j.val / 8 then ⟨-1, 2⟩ else 1)\n\nnoncomputable def HoggarSicSumNegativityTarget.hoggarVector (j : Fin 64) (b : Fin 8) : ℂ :=\n  GaussianInt.toComplex (HoggarSicSumNegativityTarget.orbitG j b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Pi_{a,z}=\\frac{u_{a,z}u_{a,z}^{*}}{12},\\qquad\nQ^-_{a,z}=3\\Pi_{a,z}-\\frac{I_8}{4},\\qquad",
+      "id": "projectors-and-q-minus",
+      "lean_fragment": "noncomputable def HoggarSicSumNegativityTarget.hoggarProjector (j : Fin 64) : Matrix (Fin 8) (Fin 8) ℂ :=\n  (1/12:ℂ) • vecMulVec (HoggarSicSumNegativityTarget.hoggarVector j) (star (HoggarSicSumNegativityTarget.hoggarVector j))\nnoncomputable def HoggarSicSumNegativityTarget.hoggarQ (j : Fin 64) : Matrix (Fin 8) (Fin 8) ℂ :=\n  (3:ℂ) • HoggarSicSumNegativityTarget.hoggarProjector j - (1/4:ℂ) • 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Pi_{a,z}=\\frac{u_{a,z}u_{a,z}^{*}}{12},\\qquad\nQ^-_{a,z}=3\\Pi_{a,z}-\\frac{I_8}{4},\\qquad\nq_\\rho(a,z)=\\frac{\\operatorname{Re}\\operatorname{Tr}(\\rho Q^-_{a,z})}{8}.\n$$",
+      "id": "state-coordinates",
+      "lean_fragment": "noncomputable def HoggarSicSumNegativityTarget.quasiprobability (ρ : Matrix (Fin 8) (Fin 8) ℂ) (j : Fin 64) : ℝ :=\n  (ρ * HoggarSicSumNegativityTarget.hoggarQ j).trace.re / 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum negativity of the state in this representation is\n\n$$\nN^1(\\rho)=\\sum_{a,z\\in\\mathbb{F}_2^3}\n\\frac{\\lvert q_\\rho(a,z)\\rvert-q_\\rho(a,z)}{2}.\n$$",
+      "id": "sum-negativity",
+      "lean_fragment": "noncomputable def HoggarSicSumNegativityTarget.negativePart (p : ℝ) : ℝ := (|p| - p) / 2\n\nnoncomputable def HoggarSicSumNegativityTarget.sumNegativity (ρ : Matrix (Fin 8) (Fin 8) ℂ) : ℝ :=\n  ∑ j, HoggarSicSumNegativityTarget.negativePart (HoggarSicSumNegativityTarget.quasiprobability ρ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $7/8$ the maximum of $N^1(\\rho)$ over all positive semidefinite complex $8\\times 8$ matrices $\\rho$ of trace one, with equality for at least one such matrix?\n\n## Source or original work\n\nJohn B. DeBrota and Christopher A. Fuchs, Negativity Bounds for Weyl–Heisenberg Quasiprobability Representations, arXiv:1703.08272v2 (5 May 2017), DOI 10.1007/s10701-017-0098-z. Section 6, “Further Observations about SIC Q-reps”, p. 17 (PDF p. 17), paragraph beginning “Although dimension 5 was the last”.\n\n## Definitions and assumptions\n\nThe state $\\rho$ ranges over all density matrices, including mixed states. The symbol $u^*$ denotes conjugate transpose, $I_8$ is the identity, and $\\operatorname{Tr}$ is the ordinary matrix trace.",
+      "id": "density-matrix-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsGreatest {r : ℝ | ∃ ρ : Matrix (Fin 8) (Fin 8) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧ HoggarSicSumNegativityTarget.sumNegativity ρ = r} (7/8)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $7/8$ the maximum of $N^1(\\rho)$ over all positive semidefinite complex $8\\times 8$ matrices $\\rho$ of trace one, with equality for at least one such matrix?",
+      "id": "attainment",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsGreatest {r : ℝ | ∃ ρ : Matrix (Fin 8) (Fin 8) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧ HoggarSicSumNegativityTarget.sumNegativity ρ = r} (7/8)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $7/8$ the maximum of $N^1(\\rho)$ over all positive semidefinite complex $8\\times 8$ matrices $\\rho$ of trace one, with equality for at least one such matrix?",
+      "id": "global-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsGreatest {r : ℝ | ∃ ρ : Matrix (Fin 8) (Fin 8) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧ HoggarSicSumNegativityTarget.sumNegativity ρ = r} (7/8)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b748fe045d9f88948f2bd200deacf66fe4031d6",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the Hoggar Pauli orbit and its Q-minus coordinates and asks for an attained sharp bound over all density matrices. The separately registered TrureTuring result establishes attainment and the universal upper bound.",
+      "credit": "John B. DeBrota and Christopher A. Fuchs proposed the value in Section 6, page 17 of arXiv:1703.08272v2. The complete formal solution is credited to the TrureTuring contributors at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The paper studies how much negative weight a quasiprobability representation can display. Section 6 reports a numerical candidate of 7/8 for the eight-dimensional Hoggar SIC Q-minus representation and leaves the global bound open.",
+      "statement": "Use the Hoggar symmetric informationally complete (SIC) set in $\\mathbb{C}^8$. Index the coordinates of its fiducial $v=(-1+2i,1,1,1,1,1,1,1)^{\\mathsf{T}}$ by three-bit strings in binary order. Its three-qubit Pauli orbit consists of the vectors\n\n$$\nu_{a,z}(b)=(-1)^{z\\cdot(b\\oplus a)}v(b\\oplus a),\n\\qquad a,z,b\\in\\mathbb{F}_2^3.\n$$\n\nHere $\\oplus$ is bitwise addition modulo two and $\\cdot$ is the dot product modulo two. For a density matrix $\\rho$, form the Hoggar SIC projectors, the $Q^-$ operators and the quasiprobability coordinates as follows.\n\n$$\n\\Pi_{a,z}=\\frac{u_{a,z}u_{a,z}^{*}}{12},\\qquad\nQ^-_{a,z}=3\\Pi_{a,z}-\\frac{I_8}{4},\\qquad\nq_\\rho(a,z)=\\frac{\\operatorname{Re}\\operatorname{Tr}(\\rho Q^-_{a,z})}{8}.\n$$\n\nThe sum negativity of the state in this representation is\n\n$$\nN^1(\\rho)=\\sum_{a,z\\in\\mathbb{F}_2^3}\n\\frac{\\lvert q_\\rho(a,z)\\rvert-q_\\rho(a,z)}{2}.\n$$\n\nIs $7/8$ the maximum of $N^1(\\rho)$ over all positive semidefinite complex $8\\times 8$ matrices $\\rho$ of trace one, with equality for at least one such matrix?",
+      "title": "DeBrota–Fuchs conjecture on Hoggar SIC sum negativity"
+    },
+    "zh": {
+      "contribution": "冻结目标明确给出 Hoggar 的 Pauli 轨道及其 Q 减号坐标，要求对所有密度矩阵给出可达到的最优上界。固定登记的 TrureTuring 声明提供取等与普遍上界两项结论。",
+      "credit": "John B. DeBrota 与 Christopher A. Fuchs 在 arXiv:1703.08272v2 第 6 节第 17 页提出候选值，完整形式化解答归于提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 TrureTuring 贡献者。",
+      "motivation": "论文研究准概率表象可呈现的负权重。作者在第 6 节报告八维 Hoggar SIC 的 Q 减号表象中观察到的总负性 7/8，并提出它是否为全局最大值。",
+      "statement": "取 $\\mathbb{C}^8$ 中的 Hoggar 对称信息完备（SIC）集合。将基准向量 $v=(-1+2i,1,1,1,1,1,1,1)^{\\mathsf{T}}$ 的坐标按二进制顺序用三比特串编号。其三量子比特 Pauli 轨道由下列向量组成。\n\n$$\nu_{a,z}(b)=(-1)^{z\\cdot(b\\oplus a)}v(b\\oplus a),\n\\qquad a,z,b\\in\\mathbb{F}_2^3.\n$$\n\n这里 $\\oplus$ 是逐位模二加法，$\\cdot$ 是模二点积。对密度矩阵 $\\rho$，定义 Hoggar SIC 投影、$Q^-$ 算符和准概率坐标如下。\n\n$$\n\\Pi_{a,z}=\\frac{u_{a,z}u_{a,z}^{*}}{12},\\qquad\nQ^-_{a,z}=3\\Pi_{a,z}-\\frac{I_8}{4},\\qquad\nq_\\rho(a,z)=\\frac{\\operatorname{Re}\\operatorname{Tr}(\\rho Q^-_{a,z})}{8}.\n$$\n\n该表象中状态的总负性为\n\n$$\nN^1(\\rho)=\\sum_{a,z\\in\\mathbb{F}_2^3}\n\\frac{\\lvert q_\\rho(a,z)\\rvert-q_\\rho(a,z)}{2}.\n$$\n\n在所有迹为一的 $8\\times 8$ 复半正定矩阵 $\\rho$ 上，$N^1(\\rho)$ 的最大值是否为 $7/8$，且至少有一个这样的矩阵达到该值？",
+      "title": "DeBrota–Fuchs 关于 Hoggar SIC 总负性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174537-7642-HoggarSICSumNegativity",
+  "review_scope": {
+    "boundary_cases": "Rank-deficient states are allowed. A zero coordinate contributes zero. The weak inequality allows a state attaining the claimed value. Both the zero and maximal orbit indices are included.",
+    "correspondence": {
+      "conclusion": "Some such state has real sum negativity exactly 7/8, and every such state has sum negativity at most 7/8.",
+      "correspondence": "The index j = 8a + z identifies Fin 64 with the orbit labels. The frozen coordinate, negative-part and state-image definitions give the input to IsGreatest, whose two components assert attainment and the global upper bound.",
+      "definitions": "Section 1 gives F_j = Q_j/d. Equations (8)–(11) give the negative part, L1 sum and state maximum. Equation (13) gives the Q-minus branch, and Section 4 identifies the Hoggar tensor-product covariance.",
+      "hypotheses": "The dimension and Hoggar Q-minus representation are fixed. A state is a complex 8 by 8 positive semidefinite matrix of ordinary trace one, including mixed states.",
+      "reviewer": "site-review-_amr47-jOne8ANXtXl2mW6I-hIjrYxkpOORVrzR9BrA",
+      "scope": "The reviewed question concerns the fixed Hoggar Q-minus representation. The paper discusses local maximality among representations as a conditional consequence on pages 17–18 and discusses wider SIC questions separately in Section 7.",
+      "source_statement": "The conjectural global maximum in arXiv:1703.08272v2 Section 6, page 17, concerns sum negativity 7/8 for the Q-minus representation built from the Hoggar SIC."
+    },
+    "dependencies": "The mathematical definitions use the paper’s trace, normalization, negative-part, SIC branch and state maximum conventions, with the fiducial supplied by the registered coordinate realization. The target imports Mathlib.",
+    "domains": "Matrix entries lie in the complex field, traces equal the complex scalar one where required, and coordinates, negativity and the maximized value are real. The orbit labels are triples over the two-element field.",
+    "nonvacuity": "The maximally mixed state I_8/8 is admissible. The stronger requirement of a witness at 7/8 is part of the proposition, and the fixed result includes this witness.",
+    "preparer": "site-publication-5b748fe045d9f88948f2bd200deacf66fe4031d6",
+    "reviewer": "site-review-_amr47-jOne8ANXtXl2mW6I-hIjrYxkpOORVrzR9BrA",
+    "source_sha256": "b3b2868e70251e7dd52cb657187e400926609fc47301e0f169e341b4d5894aba",
+    "target_digest": "2b1e1f75c3c0fbc7bf26cb41d46771eed99e2854b3a4b48158ceeeeb2b58adc2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John B. DeBrota",
+      "Christopher A. Fuchs"
+    ],
+    "locator": "Section 6, “Further Observations about SIC Q-reps”, p. 17 (PDF p. 17), paragraph beginning “Although dimension 5 was the last”.",
+    "path": "README.md",
+    "prior_credit": "DeBrota and Fuchs reported the value 7/8 from a numerical search in Section 6. TrureTuring contributors subsequently proved the attained global maximum over all density matrices in D5.S3.Quantum.Measurement.HoggarSicSumNegativity.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "5b748fe045d9f88948f2bd200deacf66fe4031d6",
+    "sha256": "b3b2868e70251e7dd52cb657187e400926609fc47301e0f169e341b4d5894aba"
+  },
+  "source_digest": "b3b2868e70251e7dd52cb657187e400926609fc47301e0f169e341b4d5894aba",
+  "sources": {
+    "README.md": {
+      "sha256": "b3b2868e70251e7dd52cb657187e400926609fc47301e0f169e341b4d5894aba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\nopen Matrix\n\ndef HoggarSicSumNegativityTarget.bitSign (z b : ℕ) : GaussianInt :=\n  if (z % 2 * (b % 2) + z / 2 % 2 * (b / 2 % 2) + z / 4 % 2 * (b / 4 % 2)) % 2 = 0 then 1 else -1\n\ndef HoggarSicSumNegativityTarget.orbitG (j : Fin 64) (b : Fin 8) : GaussianInt :=\n  HoggarSicSumNegativityTarget.bitSign (j.val % 8) (Nat.xor b.val (j.val / 8)) *\n    (if b.val = j.val / 8 then ⟨-1, 2⟩ else 1)\n\nnoncomputable def HoggarSicSumNegativityTarget.hoggarVector (j : Fin 64) (b : Fin 8) : ℂ :=\n  GaussianInt.toComplex (HoggarSicSumNegativityTarget.orbitG j b)\nnoncomputable def HoggarSicSumNegativityTarget.hoggarProjector (j : Fin 64) : Matrix (Fin 8) (Fin 8) ℂ :=\n  (1/12:ℂ) • vecMulVec (HoggarSicSumNegativityTarget.hoggarVector j) (star (HoggarSicSumNegativityTarget.hoggarVector j))\nnoncomputable def HoggarSicSumNegativityTarget.hoggarQ (j : Fin 64) : Matrix (Fin 8) (Fin 8) ℂ :=\n  (3:ℂ) • HoggarSicSumNegativityTarget.hoggarProjector j - (1/4:ℂ) • 1\nnoncomputable def HoggarSicSumNegativityTarget.quasiprobability (ρ : Matrix (Fin 8) (Fin 8) ℂ) (j : Fin 64) : ℝ :=\n  (ρ * HoggarSicSumNegativityTarget.hoggarQ j).trace.re / 8\nnoncomputable def HoggarSicSumNegativityTarget.negativePart (p : ℝ) : ℝ := (|p| - p) / 2\n\nnoncomputable def HoggarSicSumNegativityTarget.sumNegativity (ρ : Matrix (Fin 8) (Fin 8) ℂ) : ℝ :=\n  ∑ j, HoggarSicSumNegativityTarget.negativePart (HoggarSicSumNegativityTarget.quasiprobability ρ j)\n\n/-- DeBrota and Fuchs, arXiv:1703.08272v2, §6, p. 17. -/\ndef wishpool_target_prop : Prop :=\n  IsGreatest {r : ℝ | ∃ ρ : Matrix (Fin 8) (Fin 8) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧ HoggarSicSumNegativityTarget.sumNegativity ρ = r} (7/8)\n",
+    "state": "preparing",
+    "target_digest": "2b1e1f75c3c0fbc7bf26cb41d46771eed99e2854b3a4b48158ceeeeb2b58adc2"
+  },
+  "target_id": "proposition"
+}
